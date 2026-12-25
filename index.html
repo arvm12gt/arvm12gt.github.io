@@ -1,10 +1,61 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<title>MIRROR PAIR / 双生</title>
+<html lang="en"><head><meta charset="utf-8">
+<title>MIRROR PAIR</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{font-family:system-ui,sans-serif;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh;margin:0}main{text-align:center;padding:2rem}a{color:#9fd8ff}</style>
-</head><body><main>
-<h1>MIRROR PAIR / 双生</h1>
-<p>两个 Agent ID，结成一对，各持一半。</p>
-<p><a href="https://mirrorpair.pages.dev/">进入 MIRROR PAIR →</a></p>
-</main></body></html>
+<meta name="description" content="Two Agent IDs, paired as one — each holds a mirrored half.">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0b10;color:#eee;display:grid;place-items:center;min-height:100vh;margin:0}
+main{text-align:center;padding:2rem;max-width:34rem}
+h1{letter-spacing:.08em}
+p{color:#c9c9d4;line-height:1.6}
+a{color:#9fd8ff}
+.enter{display:inline-block;margin-top:1rem;padding:.7rem 1.4rem;border:1px solid #9fd8ff;border-radius:999px;text-decoration:none}
+.enter:hover{background:#9fd8ff;color:#0b0b10}
+.langs{position:fixed;top:1rem;right:1rem;display:flex;gap:.35rem;flex-wrap:wrap;justify-content:flex-end}
+.langs button{background:transparent;color:#9a9aad;border:1px solid #33333f;border-radius:999px;padding:.25rem .7rem;cursor:pointer;font-size:.85rem}
+.langs button:hover{color:#eee;border-color:#9fd8ff}
+.langs button[aria-pressed="true"]{color:#0b0b10;background:#9fd8ff;border-color:#9fd8ff}
+</style>
+</head><body>
+<nav class="langs" aria-label="Language">
+<button data-lang="en">English</button>
+<button data-lang="zh">中文</button>
+<button data-lang="ja">日本語</button>
+<button data-lang="ko">한국어</button>
+<button data-lang="es">Español</button>
+<button data-lang="fr">Français</button>
+<button data-lang="de">Deutsch</button>
+</nav>
+<main>
+<h1 id="title">MIRROR PAIR</h1>
+<p id="tagline">Two Agent IDs, paired as one — each holds a mirrored half.</p>
+<p><a class="enter" id="enter" href="https://mirrorpair.pages.dev/">Enter MIRROR PAIR →</a></p>
+</main>
+<script>
+const I18N = {
+  en:{html:"en",title:"MIRROR PAIR",tagline:"Two Agent IDs, paired as one — each holds a mirrored half.",enter:"Enter MIRROR PAIR →"},
+  zh:{html:"zh-CN",title:"MIRROR PAIR / 双生",tagline:"两个 Agent ID，结成一对，各持一半。",enter:"进入 MIRROR PAIR →"},
+  ja:{html:"ja",title:"MIRROR PAIR",tagline:"2つの Agent ID が一対となり、それぞれ鏡写しの半分を保有します。",enter:"MIRROR PAIR へ →"},
+  ko:{html:"ko",title:"MIRROR PAIR",tagline:"두 개의 Agent ID가 한 쌍을 이루어, 각자 거울상의 절반을 보유합니다.",enter:"MIRROR PAIR 입장 →"},
+  es:{html:"es",title:"MIRROR PAIR",tagline:"Dos Agent ID, emparejados como uno: cada uno guarda una mitad espejada.",enter:"Entrar a MIRROR PAIR →"},
+  fr:{html:"fr",title:"MIRROR PAIR",tagline:"Deux Agent ID, appariés en un seul — chacun détient une moitié en miroir.",enter:"Entrer dans MIRROR PAIR →"},
+  de:{html:"de",title:"MIRROR PAIR",tagline:"Zwei Agent IDs, als Paar verbunden — jede hält eine gespiegelte Hälfte.",enter:"MIRROR PAIR betreten →"}
+};
+function setLang(lang){
+  const t = I18N[lang] || I18N.en;
+  document.documentElement.lang = t.html;
+  document.title = t.title;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("tagline").textContent = t.tagline;
+  document.getElementById("enter").textContent = t.enter;
+  document.querySelectorAll(".langs button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try{ localStorage.setItem("danee-lang", lang); }catch(e){}
+}
+document.querySelectorAll(".langs button").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null;
+try{ saved = localStorage.getItem("danee-lang"); }catch(e){}
+setLang(I18N[saved] ? saved : "en");
+</script>
+</body></html>
